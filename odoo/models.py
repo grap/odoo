@@ -3509,6 +3509,10 @@ class BaseModel(metaclass=MetaModel):
                     msg, company = company_msg, record
                 else:
                     msg, company = record_msg, record.company_id
+                # <GRAP>
+                # Add explicit technical name for model and fields
+                msg += (f"\n\nModel: {self._name}, Field: {name}")
+                # </GRAP>
                 field = self.env['ir.model.fields']._get(self._name, name)
                 lines.append(str(msg) % {
                     'record': record.display_name,
